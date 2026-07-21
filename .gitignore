@@ -1,0 +1,45 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# IDE and OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Backend
+backend/target/
+backend/storage/*
+!backend/storage/.gitkeep
+
+# Mobile
+mobile/node_modules/
+mobile/.expo/
+mobile/dist/
+mobile/web-build/
+mobile/expo-env.d.ts
+mobile/coverage/
+mobile/.eas/
+/package-lock.json
+*.apk
+*.aab
+*.ipa
+
+# Signing credentials and private keys
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.mobileprovision
+credentials.json
+google-services.json
+GoogleService-Info.plist
+
+# Logs
+*.log
+
+# Local runtime verification artifacts
+.runtime/

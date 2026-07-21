@@ -1,0 +1,86 @@
+spring:
+  application:
+    name: fitia-choir-api
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:55432/fitia_choir}
+    username: ${DB_USERNAME:fitia}
+    password: ${DB_PASSWORD:fitia-local-only}
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  jackson:
+    time-zone: UTC
+  servlet:
+    multipart:
+      max-file-size: 30MB
+      max-request-size: 35MB
+
+server:
+  port: ${API_PORT:8080}
+  shutdown: graceful
+  forward-headers-strategy: framework
+  compression:
+    enabled: true
+    mime-types: application/json,application/problem+json,text/plain,text/html,text/css,application/javascript
+    min-response-size: 1024
+  tomcat:
+    max-http-form-post-size: 35MB
+    max-swallow-size: 35MB
+  error:
+    include-message: never
+    include-stacktrace: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: never
+
+logging:
+  pattern:
+    console: "%d{yyyy-MM-dd'T'HH:mm:ss.SSSXXX} level=%-5level service=${spring.application.name} requestId=%X{requestId:-none} logger=%logger{36} message=%msg%n"
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+  api-docs:
+    path: /v3/api-docs
+
+app:
+  auth:
+    issuer: ${JWT_ISSUER:fitia-choir-api}
+    secret: ${JWT_SECRET:}
+    access-token-minutes: ${JWT_ACCESS_TOKEN_MINUTES:15}
+    refresh-token-days: ${JWT_REFRESH_TOKEN_DAYS:7}
+    remembered-refresh-token-days: ${JWT_REMEMBERED_REFRESH_TOKEN_DAYS:30}
+    login-attempts: ${AUTH_LOGIN_ATTEMPTS:5}
+    login-window-minutes: ${AUTH_LOGIN_WINDOW_MINUTES:15}
+    bootstrap-email: ${ADMIN_BOOTSTRAP_EMAIL:}
+    bootstrap-password: ${ADMIN_BOOTSTRAP_PASSWORD:}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:8081,http://localhost:19006}
+  storage:
+    mode: ${STORAGE_MODE:local}
+    local-root: ${STORAGE_LOCAL_ROOT:./storage}
+    minio:
+      endpoint: ${MINIO_ENDPOINT:http://localhost:9000}
+      access-key: ${MINIO_ACCESS_KEY:}
+      secret-key: ${MINIO_SECRET_KEY:}
+      bucket: ${MINIO_BUCKET:fitia-choir}
